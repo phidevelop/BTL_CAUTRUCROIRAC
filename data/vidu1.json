@@ -1,0 +1,113 @@
+{
+ "root": "V0",
+ "units": [
+  {
+   "id": "V0",
+   "name": "Tổng công ty",
+   "kind": "tru_so",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V1",
+   "name": "Chi nhánh Miền Bắc",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V2",
+   "name": "Chi nhánh Miền Trung",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V3",
+   "name": "Chi nhánh Miền Nam",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V4",
+   "name": "BX A",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V5",
+   "name": "BX B",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V6",
+   "name": "BX C",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V7",
+   "name": "BX D",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V8",
+   "name": "BX E",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "V9",
+   "name": "BX F",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  }
+ ],
+ "edges": [
+  {
+   "parent": "V0",
+   "child": "V1"
+  },
+  {
+   "parent": "V0",
+   "child": "V2"
+  },
+  {
+   "parent": "V0",
+   "child": "V3"
+  },
+  {
+   "parent": "V1",
+   "child": "V4"
+  },
+  {
+   "parent": "V1",
+   "child": "V5"
+  },
+  {
+   "parent": "V2",
+   "child": "V6"
+  },
+  {
+   "parent": "V2",
+   "child": "V7"
+  },
+  {
+   "parent": "V3",
+   "child": "V8"
+  },
+  {
+   "parent": "V3",
+   "child": "V9"
+  }
+ ]
+}

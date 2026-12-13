@@ -1,0 +1,11 @@
+id,name,kind,cluster,trips_per_day
+V0,Tổng công ty,tru_so,,0
+V1,Chi nhánh Miền Bắc,chi_nhanh,,0
+V2,Chi nhánh Miền Trung,chi_nhanh,,0
+V3,Chi nhánh Miền Nam,chi_nhanh,,0
+V4,BX A,ben_xe,,0
+V5,BX B,ben_xe,,0
+V6,BX C,ben_xe,,0
+V7,BX D,ben_xe,,0
+V8,BX E,ben_xe,,0
+V9,BX F,ben_xe,,0

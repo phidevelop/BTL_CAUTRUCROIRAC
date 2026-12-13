@@ -1,0 +1,69 @@
+{
+ "root": "TS",
+ "units": [
+  {
+   "id": "TS",
+   "name": "Trụ sở chính",
+   "kind": "tru_so",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "MB",
+   "name": "Chi nhánh Miền Bắc",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "MT",
+   "name": "Chi nhánh Miền Trung",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "MN",
+   "name": "Chi nhánh Miền Nam",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "A",
+   "name": "Bến xe A",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "B",
+   "name": "Bến xe B",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 0
+  }
+ ],
+ "edges": [
+  {
+   "parent": "TS",
+   "child": "MB"
+  },
+  {
+   "parent": "TS",
+   "child": "MT"
+  },
+  {
+   "parent": "TS",
+   "child": "MN"
+  },
+  {
+   "parent": "MN",
+   "child": "A"
+  },
+  {
+   "parent": "MN",
+   "child": "B"
+  }
+ ]
+}

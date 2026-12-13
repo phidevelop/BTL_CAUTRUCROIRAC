@@ -1,0 +1,1511 @@
+{
+ "tau": 0.3,
+ "k": 1.0,
+ "examples": {
+  "vidu1": {
+   "V": 10,
+   "E": 9,
+   "I": 4,
+   "L": 6,
+   "h": 2,
+   "balanced": true
+  },
+  "vidu2": {
+   "V": 6,
+   "E": 5,
+   "I": 2,
+   "L": 4,
+   "h": 2,
+   "balanced": true
+  }
+ },
+ "main": {
+  "V": 84,
+  "E": 83,
+  "h": 3,
+  "I": 15,
+  "L": 69,
+  "balanced": true,
+  "max_children": 15,
+  "bfs_dfs_match": true
+ },
+ "levels": [
+  {
+   "depth": 0,
+   "nodes": 1,
+   "internal": 1,
+   "leaves": 0,
+   "child_edges": 3,
+   "avg": 3.0
+  },
+  {
+   "depth": 1,
+   "nodes": 3,
+   "internal": 3,
+   "leaves": 0,
+   "child_edges": 12,
+   "avg": 4.0
+  },
+  {
+   "depth": 2,
+   "nodes": 12,
+   "internal": 11,
+   "leaves": 1,
+   "child_edges": 68,
+   "avg": 6.181818181818182
+  },
+  {
+   "depth": 3,
+   "nodes": 68,
+   "internal": 0,
+   "leaves": 68,
+   "child_edges": 0,
+   "avg": null
+  }
+ ],
+ "identities": [
+  {
+   "name": "|V| = |E| + 1",
+   "left": 84,
+   "right": 84
+  },
+  {
+   "name": "|V| = I + L",
+   "left": 84,
+   "right": 84
+  },
+  {
+   "name": "Σ số con = |E|",
+   "left": 83,
+   "right": 83
+  },
+  {
+   "name": "Σ deg(v) = 2|E|",
+   "left": 166,
+   "right": 166
+  }
+ ],
+ "fanout": [
+  {
+   "depth": 0,
+   "mean": 3.0,
+   "std": 0.0,
+   "std_sample": 0.0,
+   "cv": 0.0,
+   "min": 3,
+   "max": 3,
+   "lo": 3.0,
+   "hi": 3.0,
+   "fanout": [
+    {
+     "id": "TS",
+     "name": "Trụ sở chính",
+     "f": 3,
+     "flag": ""
+    }
+   ]
+  },
+  {
+   "depth": 1,
+   "mean": 4.0,
+   "std": 0.816496580927726,
+   "std_sample": 1.0,
+   "cv": 0.2041241452319315,
+   "min": 3,
+   "max": 5,
+   "lo": 3.1835034190722737,
+   "hi": 4.816496580927726,
+   "fanout": [
+    {
+     "id": "CN-MT",
+     "name": "CN Miền Trung",
+     "f": 5,
+     "flag": ""
+    },
+    {
+     "id": "CN-MB",
+     "name": "CN Miền Bắc",
+     "f": 4,
+     "flag": ""
+    },
+    {
+     "id": "CN-MN",
+     "name": "CN Miền Nam",
+     "f": 3,
+     "flag": ""
+    }
+   ]
+  },
+  {
+   "depth": 2,
+   "mean": 6.181818181818182,
+   "std": 3.85694607919935,
+   "std_sample": 4.0451991747794525,
+   "cv": 0.6239177481057772,
+   "min": 2,
+   "max": 15,
+   "lo": 2.3248721026188317,
+   "hi": 10.038764261017532,
+   "fanout": [
+    {
+     "id": "KV-HCM",
+     "name": "KV TP.HCM",
+     "f": 15,
+     "flag": "quá tải"
+    },
+    {
+     "id": "KV-HN",
+     "name": "KV Hà Nội",
+     "f": 12,
+     "flag": "quá tải"
+    },
+    {
+     "id": "KV-TNB",
+     "name": "KV Tây Nam Bộ",
+     "f": 8,
+     "flag": ""
+    },
+    {
+     "id": "KV-BTB",
+     "name": "KV Bắc Trung Bộ",
+     "f": 6,
+     "flag": ""
+    },
+    {
+     "id": "KV-DNB",
+     "name": "KV Đông Nam Bộ",
+     "f": 6,
+     "flag": ""
+    },
+    {
+     "id": "KV-HPQN",
+     "name": "KV Hải Phòng – Quảng Ninh",
+     "f": 5,
+     "flag": ""
+    },
+    {
+     "id": "KV-DBAC",
+     "name": "KV Đông Bắc",
+     "f": 4,
+     "flag": ""
+    },
+    {
+     "id": "KV-DNQN",
+     "name": "KV Đà Nẵng – Quảng Nam",
+     "f": 4,
+     "flag": ""
+    },
+    {
+     "id": "KV-TBAC",
+     "name": "KV Tây Bắc",
+     "f": 3,
+     "flag": ""
+    },
+    {
+     "id": "KV-NTB",
+     "name": "KV Nam Trung Bộ",
+     "f": 3,
+     "flag": ""
+    },
+    {
+     "id": "KV-TNG",
+     "name": "KV Tây Nguyên",
+     "f": 2,
+     "flag": "quá ít"
+    }
+   ]
+  }
+ ],
+ "branches": [
+  {
+   "id": "CN-MB",
+   "name": "CN Miền Bắc",
+   "children": 4,
+   "internal": 5,
+   "leaves": 24,
+   "leaf_share": 0.34782608695652173,
+   "trips": 6510,
+   "trip_share": 0.3530368763557484
+  },
+  {
+   "id": "CN-MT",
+   "name": "CN Miền Trung",
+   "children": 5,
+   "internal": 5,
+   "leaves": 16,
+   "leaf_share": 0.2318840579710145,
+   "trips": 3240,
+   "trip_share": 0.175704989154013
+  },
+  {
+   "id": "CN-MN",
+   "name": "CN Miền Nam",
+   "children": 3,
+   "internal": 4,
+   "leaves": 29,
+   "leaf_share": 0.42028985507246375,
+   "trips": 8690,
+   "trip_share": 0.4712581344902386
+  }
+ ],
+ "mary": [
+  {
+   "m": 2,
+   "I": 68,
+   "n": 137,
+   "L_full": 69,
+   "pad": 0,
+   "divisible": true,
+   "h_min": 7,
+   "capacity": 8,
+   "fits": false
+  },
+  {
+   "m": 3,
+   "I": 34,
+   "n": 103,
+   "L_full": 69,
+   "pad": 0,
+   "divisible": true,
+   "h_min": 4,
+   "capacity": 27,
+   "fits": false
+  },
+  {
+   "m": 4,
+   "I": 23,
+   "n": 93,
+   "L_full": 70,
+   "pad": 1,
+   "divisible": false,
+   "h_min": 4,
+   "capacity": 64,
+   "fits": false
+  },
+  {
+   "m": 5,
+   "I": 17,
+   "n": 86,
+   "L_full": 69,
+   "pad": 0,
+   "divisible": true,
+   "h_min": 3,
+   "capacity": 125,
+   "fits": true
+  },
+  {
+   "m": 6,
+   "I": 14,
+   "n": 85,
+   "L_full": 71,
+   "pad": 2,
+   "divisible": false,
+   "h_min": 3,
+   "capacity": 216,
+   "fits": true
+  },
+  {
+   "m": 7,
+   "I": 12,
+   "n": 85,
+   "L_full": 73,
+   "pad": 4,
+   "divisible": false,
+   "h_min": 3,
+   "capacity": 343,
+   "fits": true
+  },
+  {
+   "m": 8,
+   "I": 10,
+   "n": 81,
+   "L_full": 71,
+   "pad": 2,
+   "divisible": false,
+   "h_min": 3,
+   "capacity": 512,
+   "fits": true
+  }
+ ],
+ "mary_verify": {
+  "total": 35,
+  "ok": 35,
+  "cases": [
+   {
+    "m": 2,
+    "h": 1,
+    "n": 3,
+    "I": 1,
+    "L": 2,
+    "full": true,
+    "L_formula": 2,
+    "n_formula": 3,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 2,
+    "h": 2,
+    "n": 7,
+    "I": 3,
+    "L": 4,
+    "full": true,
+    "L_formula": 4,
+    "n_formula": 7,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 2,
+    "h": 3,
+    "n": 15,
+    "I": 7,
+    "L": 8,
+    "full": true,
+    "L_formula": 8,
+    "n_formula": 15,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 2,
+    "h": 4,
+    "n": 31,
+    "I": 15,
+    "L": 16,
+    "full": true,
+    "L_formula": 16,
+    "n_formula": 31,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 3,
+    "h": 1,
+    "n": 4,
+    "I": 1,
+    "L": 3,
+    "full": true,
+    "L_formula": 3,
+    "n_formula": 4,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 3,
+    "h": 2,
+    "n": 13,
+    "I": 4,
+    "L": 9,
+    "full": true,
+    "L_formula": 9,
+    "n_formula": 13,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 3,
+    "h": 3,
+    "n": 40,
+    "I": 13,
+    "L": 27,
+    "full": true,
+    "L_formula": 27,
+    "n_formula": 40,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 3,
+    "h": 4,
+    "n": 121,
+    "I": 40,
+    "L": 81,
+    "full": true,
+    "L_formula": 81,
+    "n_formula": 121,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 4,
+    "h": 1,
+    "n": 5,
+    "I": 1,
+    "L": 4,
+    "full": true,
+    "L_formula": 4,
+    "n_formula": 5,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 4,
+    "h": 2,
+    "n": 21,
+    "I": 5,
+    "L": 16,
+    "full": true,
+    "L_formula": 16,
+    "n_formula": 21,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 4,
+    "h": 3,
+    "n": 85,
+    "I": 21,
+    "L": 64,
+    "full": true,
+    "L_formula": 64,
+    "n_formula": 85,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 4,
+    "h": 4,
+    "n": 341,
+    "I": 85,
+    "L": 256,
+    "full": true,
+    "L_formula": 256,
+    "n_formula": 341,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 5,
+    "h": 1,
+    "n": 6,
+    "I": 1,
+    "L": 5,
+    "full": true,
+    "L_formula": 5,
+    "n_formula": 6,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 5,
+    "h": 2,
+    "n": 31,
+    "I": 6,
+    "L": 25,
+    "full": true,
+    "L_formula": 25,
+    "n_formula": 31,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 5,
+    "h": 3,
+    "n": 156,
+    "I": 31,
+    "L": 125,
+    "full": true,
+    "L_formula": 125,
+    "n_formula": 156,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 5,
+    "h": 4,
+    "n": 781,
+    "I": 156,
+    "L": 625,
+    "full": true,
+    "L_formula": 625,
+    "n_formula": 781,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 6,
+    "h": 1,
+    "n": 7,
+    "I": 1,
+    "L": 6,
+    "full": true,
+    "L_formula": 6,
+    "n_formula": 7,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 6,
+    "h": 2,
+    "n": 43,
+    "I": 7,
+    "L": 36,
+    "full": true,
+    "L_formula": 36,
+    "n_formula": 43,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 6,
+    "h": 3,
+    "n": 259,
+    "I": 43,
+    "L": 216,
+    "full": true,
+    "L_formula": 216,
+    "n_formula": 259,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 6,
+    "h": 4,
+    "n": 1555,
+    "I": 259,
+    "L": 1296,
+    "full": true,
+    "L_formula": 1296,
+    "n_formula": 1555,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": true,
+    "kind": "hoàn hảo"
+   },
+   {
+    "m": 2,
+    "h": 4,
+    "n": 11,
+    "I": 5,
+    "L": 6,
+    "full": true,
+    "L_formula": 6,
+    "n_formula": 11,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 2,
+    "h": 7,
+    "n": 41,
+    "I": 20,
+    "L": 21,
+    "full": true,
+    "L_formula": 21,
+    "n_formula": 41,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 2,
+    "h": 14,
+    "n": 121,
+    "I": 60,
+    "L": 61,
+    "full": true,
+    "L_formula": 61,
+    "n_formula": 121,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 3,
+    "h": 4,
+    "n": 16,
+    "I": 5,
+    "L": 11,
+    "full": true,
+    "L_formula": 11,
+    "n_formula": 16,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 3,
+    "h": 7,
+    "n": 61,
+    "I": 20,
+    "L": 41,
+    "full": true,
+    "L_formula": 41,
+    "n_formula": 61,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 3,
+    "h": 11,
+    "n": 181,
+    "I": 60,
+    "L": 121,
+    "full": true,
+    "L_formula": 121,
+    "n_formula": 181,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 4,
+    "h": 3,
+    "n": 21,
+    "I": 5,
+    "L": 16,
+    "full": true,
+    "L_formula": 16,
+    "n_formula": 21,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 4,
+    "h": 6,
+    "n": 81,
+    "I": 20,
+    "L": 61,
+    "full": true,
+    "L_formula": 61,
+    "n_formula": 81,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 4,
+    "h": 9,
+    "n": 241,
+    "I": 60,
+    "L": 181,
+    "full": true,
+    "L_formula": 181,
+    "n_formula": 241,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 5,
+    "h": 4,
+    "n": 26,
+    "I": 5,
+    "L": 21,
+    "full": true,
+    "L_formula": 21,
+    "n_formula": 26,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 5,
+    "h": 7,
+    "n": 101,
+    "I": 20,
+    "L": 81,
+    "full": true,
+    "L_formula": 81,
+    "n_formula": 101,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 5,
+    "h": 8,
+    "n": 301,
+    "I": 60,
+    "L": 241,
+    "full": true,
+    "L_formula": 241,
+    "n_formula": 301,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 6,
+    "h": 4,
+    "n": 31,
+    "I": 5,
+    "L": 26,
+    "full": true,
+    "L_formula": 26,
+    "n_formula": 31,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 6,
+    "h": 7,
+    "n": 121,
+    "I": 20,
+    "L": 101,
+    "full": true,
+    "L_formula": 101,
+    "n_formula": 121,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   },
+   {
+    "m": 6,
+    "h": 8,
+    "n": 361,
+    "I": 60,
+    "L": 301,
+    "full": true,
+    "L_formula": 301,
+    "n_formula": 361,
+    "ok_L": true,
+    "ok_n": true,
+    "ok_bound": true,
+    "ok_hmin": true,
+    "perfect": false,
+    "kind": "ngẫu nhiên"
+   }
+  ]
+ },
+ "rebalance": {
+  "proposals": [
+   {
+    "action": "Tách",
+    "depth": 2,
+    "targets": [
+     "KV-HCM"
+    ],
+    "before": [
+     15
+    ],
+    "after": [
+     5,
+     5,
+     5
+    ],
+    "new_ids": [
+     "KV-HCM-1",
+     "KV-HCM-2",
+     "KV-HCM-3"
+    ],
+    "reason": "15 > TB + 1σ = 10,04",
+    "grouping": "theo cụm địa lý",
+    "target_names": [
+     "KV TP.HCM"
+    ],
+    "new_names": [
+     "KV TP.HCM – Đông – Bắc",
+     "KV TP.HCM – Tây – Tây Bắc",
+     "KV TP.HCM – Nam"
+    ]
+   },
+   {
+    "action": "Tách",
+    "depth": 2,
+    "targets": [
+     "KV-HN"
+    ],
+    "before": [
+     12
+    ],
+    "after": [
+     6,
+     6
+    ],
+    "new_ids": [
+     "KV-HN-1",
+     "KV-HN-2"
+    ],
+    "reason": "12 > TB + 1σ = 10,04",
+    "grouping": "theo cụm địa lý",
+    "target_names": [
+     "KV Hà Nội"
+    ],
+    "new_names": [
+     "KV Hà Nội – Nội thành",
+     "KV Hà Nội – Ngoại thành"
+    ]
+   },
+   {
+    "action": "Gộp",
+    "depth": 2,
+    "targets": [
+     "KV-TNG",
+     "KV-NTB"
+    ],
+    "before": [
+     2,
+     3
+    ],
+    "after": [
+     5
+    ],
+    "new_ids": [
+     "KV-NTB+TNG"
+    ],
+    "reason": "2 < TB − 1σ = 2,32; gộp với đơn vị cùng cha nhỏ nhất",
+    "grouping": "cùng cha",
+    "target_names": [
+     "KV Tây Nguyên",
+     "KV Nam Trung Bộ"
+    ],
+    "new_names": [
+     "KV Nam Trung Bộ + Tây Nguyên"
+    ]
+   }
+  ],
+  "before": {
+   "0": {
+    "std": 0.0,
+    "cv": 0.0,
+    "mean": 3.0
+   },
+   "1": {
+    "std": 0.816496580927726,
+    "cv": 0.2041241452319315,
+    "mean": 4.0
+   },
+   "2": {
+    "std": 3.85694607919935,
+    "cv": 0.6239177481057772,
+    "mean": 6.181818181818182
+   }
+  },
+  "after": {
+   "0": {
+    "std": 0.0,
+    "cv": 0.0,
+    "mean": 3.0
+   },
+   "1": {
+    "std": 0.4714045207910317,
+    "cv": 0.10101525445522107,
+    "mean": 4.666666666666667
+   },
+   "2": {
+    "std": 1.186711432349347,
+    "cv": 0.22687130324325752,
+    "mean": 5.230769230769231
+   }
+  },
+  "new_tree": {
+   "V": 86,
+   "E": 85,
+   "I": 17,
+   "L": 69,
+   "h": 3
+  },
+  "after_fanout": [
+   {
+    "name": "KV Tây Nam Bộ",
+    "f": 8
+   },
+   {
+    "name": "KV Hà Nội – Nội thành",
+    "f": 6
+   },
+   {
+    "name": "KV Hà Nội – Ngoại thành",
+    "f": 6
+   },
+   {
+    "name": "KV Bắc Trung Bộ",
+    "f": 6
+   },
+   {
+    "name": "KV Đông Nam Bộ",
+    "f": 6
+   },
+   {
+    "name": "KV Hải Phòng – Quảng Ninh",
+    "f": 5
+   },
+   {
+    "name": "KV Nam Trung Bộ + Tây Nguyên",
+    "f": 5
+   },
+   {
+    "name": "KV TP.HCM – Đông – Bắc",
+    "f": 5
+   },
+   {
+    "name": "KV TP.HCM – Tây – Tây Bắc",
+    "f": 5
+   },
+   {
+    "name": "KV TP.HCM – Nam",
+    "f": 5
+   },
+   {
+    "name": "KV Đông Bắc",
+    "f": 4
+   },
+   {
+    "name": "KV Đà Nẵng – Quảng Nam",
+    "f": 4
+   },
+   {
+    "name": "KV Tây Bắc",
+    "f": 3
+   }
+  ]
+ },
+ "threshold": [
+  {
+   "tau": 0.1,
+   "k": 0.5,
+   "uneven_levels": [
+    1,
+    2
+   ],
+   "splits": 3,
+   "merges": 2,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.2551249838734923,
+    "2": 0.1813062942049699
+   },
+   "max_cv_after": 0.2551249838734923
+  },
+  {
+   "tau": 0.2,
+   "k": 0.5,
+   "uneven_levels": [
+    1,
+    2
+   ],
+   "splits": 2,
+   "merges": 2,
+   "internal_after": 16,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10878565864408424,
+    "2": 0.1813062942049699
+   },
+   "max_cv_after": 0.1813062942049699
+  },
+  {
+   "tau": 0.3,
+   "k": 0.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 2,
+   "internal_after": 16,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10878565864408424,
+    "2": 0.1813062942049699
+   },
+   "max_cv_after": 0.1813062942049699
+  },
+  {
+   "tau": 0.4,
+   "k": 0.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 2,
+   "internal_after": 16,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10878565864408424,
+    "2": 0.1813062942049699
+   },
+   "max_cv_after": 0.1813062942049699
+  },
+  {
+   "tau": 0.5,
+   "k": 0.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 2,
+   "internal_after": 16,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10878565864408424,
+    "2": 0.1813062942049699
+   },
+   "max_cv_after": 0.1813062942049699
+  },
+  {
+   "tau": 0.6,
+   "k": 0.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 2,
+   "internal_after": 16,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10878565864408424,
+    "2": 0.1813062942049699
+   },
+   "max_cv_after": 0.1813062942049699
+  },
+  {
+   "tau": 0.7,
+   "k": 0.5,
+   "uneven_levels": [],
+   "splits": 0,
+   "merges": 0,
+   "internal_after": 15,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.2041241452319315,
+    "2": 0.6239177481057772
+   },
+   "max_cv_after": 0.6239177481057772
+  },
+  {
+   "tau": 0.1,
+   "k": 1.0,
+   "uneven_levels": [
+    1,
+    2
+   ],
+   "splits": 2,
+   "merges": 1,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10101525445522107,
+    "2": 0.22687130324325752
+   },
+   "max_cv_after": 0.22687130324325752
+  },
+  {
+   "tau": 0.2,
+   "k": 1.0,
+   "uneven_levels": [
+    1,
+    2
+   ],
+   "splits": 2,
+   "merges": 1,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10101525445522107,
+    "2": 0.22687130324325752
+   },
+   "max_cv_after": 0.22687130324325752
+  },
+  {
+   "tau": 0.3,
+   "k": 1.0,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 1,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10101525445522107,
+    "2": 0.22687130324325752
+   },
+   "max_cv_after": 0.22687130324325752
+  },
+  {
+   "tau": 0.4,
+   "k": 1.0,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 1,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10101525445522107,
+    "2": 0.22687130324325752
+   },
+   "max_cv_after": 0.22687130324325752
+  },
+  {
+   "tau": 0.5,
+   "k": 1.0,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 1,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10101525445522107,
+    "2": 0.22687130324325752
+   },
+   "max_cv_after": 0.22687130324325752
+  },
+  {
+   "tau": 0.6,
+   "k": 1.0,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 1,
+   "internal_after": 17,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.10101525445522107,
+    "2": 0.22687130324325752
+   },
+   "max_cv_after": 0.22687130324325752
+  },
+  {
+   "tau": 0.7,
+   "k": 1.0,
+   "uneven_levels": [],
+   "splits": 0,
+   "merges": 0,
+   "internal_after": 15,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.2041241452319315,
+    "2": 0.6239177481057772
+   },
+   "max_cv_after": 0.6239177481057772
+  },
+  {
+   "tau": 0.1,
+   "k": 1.5,
+   "uneven_levels": [
+    1,
+    2
+   ],
+   "splits": 2,
+   "merges": 0,
+   "internal_after": 18,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.3098721692015512
+   },
+   "max_cv_after": 0.3098721692015512
+  },
+  {
+   "tau": 0.2,
+   "k": 1.5,
+   "uneven_levels": [
+    1,
+    2
+   ],
+   "splits": 2,
+   "merges": 0,
+   "internal_after": 18,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.3098721692015512
+   },
+   "max_cv_after": 0.3098721692015512
+  },
+  {
+   "tau": 0.3,
+   "k": 1.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 0,
+   "internal_after": 18,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.3098721692015512
+   },
+   "max_cv_after": 0.3098721692015512
+  },
+  {
+   "tau": 0.4,
+   "k": 1.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 0,
+   "internal_after": 18,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.3098721692015512
+   },
+   "max_cv_after": 0.3098721692015512
+  },
+  {
+   "tau": 0.5,
+   "k": 1.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 0,
+   "internal_after": 18,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.3098721692015512
+   },
+   "max_cv_after": 0.3098721692015512
+  },
+  {
+   "tau": 0.6,
+   "k": 1.5,
+   "uneven_levels": [
+    2
+   ],
+   "splits": 2,
+   "merges": 0,
+   "internal_after": 18,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.3098721692015512
+   },
+   "max_cv_after": 0.3098721692015512
+  },
+  {
+   "tau": 0.7,
+   "k": 1.5,
+   "uneven_levels": [],
+   "splits": 0,
+   "merges": 0,
+   "internal_after": 15,
+   "cv_after": {
+    "0": 0.0,
+    "1": 0.2041241452319315,
+    "2": 0.6239177481057772
+   },
+   "max_cv_after": 0.6239177481057772
+  }
+ ],
+ "load": {
+  "before": {
+   "mean": 1658.1818181818182,
+   "std": 1609.2110895027145,
+   "cv": 0.9704672140641369
+  },
+  "after": {
+   "mean": 1403.076923076923,
+   "std": 946.0881778336977,
+   "cv": 0.6742953021841047
+  }
+ },
+ "benchmark": [
+  {
+   "n": 1000,
+   "height": 14,
+   "naive_ms": 0.7441728571231059,
+   "dp_ms": 0.19806857140533143,
+   "ratio": 3.7571475971329944,
+   "shape": "nông"
+  },
+  {
+   "n": 2000,
+   "height": 16,
+   "naive_ms": 1.6066724285630178,
+   "dp_ms": 0.4241797142705244,
+   "ratio": 3.7877163252044346,
+   "shape": "nông"
+  },
+  {
+   "n": 4000,
+   "height": 17,
+   "naive_ms": 3.433190142816654,
+   "dp_ms": 0.8712492857349778,
+   "ratio": 3.9405371103638225,
+   "shape": "nông"
+  },
+  {
+   "n": 8000,
+   "height": 18,
+   "naive_ms": 10.2531720000018,
+   "dp_ms": 2.257731428552948,
+   "ratio": 4.541360354173475,
+   "shape": "nông"
+  },
+  {
+   "n": 16000,
+   "height": 24,
+   "naive_ms": 36.29472842858052,
+   "dp_ms": 7.7142248571655205,
+   "ratio": 4.7049093201979195,
+   "shape": "nông"
+  },
+  {
+   "n": 1000,
+   "height": 155,
+   "naive_ms": 6.588604857126613,
+   "dp_ms": 0.2973345714281095,
+   "ratio": 22.1588926759552,
+   "shape": "sâu"
+  },
+  {
+   "n": 2000,
+   "height": 240,
+   "naive_ms": 21.845939857127764,
+   "dp_ms": 0.6048179999912203,
+   "ratio": 36.11985730822311,
+   "shape": "sâu"
+  },
+  {
+   "n": 4000,
+   "height": 340,
+   "naive_ms": 45.47307571427999,
+   "dp_ms": 1.0046098571235365,
+   "ratio": 45.264413236479115,
+   "shape": "sâu"
+  },
+  {
+   "n": 8000,
+   "height": 402,
+   "naive_ms": 130.10756514285862,
+   "dp_ms": 2.8867812857080417,
+   "ratio": 45.07011521343817,
+   "shape": "sâu"
+  },
+  {
+   "n": 16000,
+   "height": 455,
+   "naive_ms": 311.32716100000835,
+   "dp_ms": 7.11337871426362,
+   "ratio": 43.76642570368715,
+   "shape": "sâu"
+  }
+ ]
+}

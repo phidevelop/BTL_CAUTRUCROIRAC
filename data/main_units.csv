@@ -1,0 +1,85 @@
+id,name,kind,cluster,trips_per_day
+TS,Trụ sở chính,tru_so,,0
+CN-MB,CN Miền Bắc,chi_nhanh,,0
+CN-MT,CN Miền Trung,chi_nhanh,,0
+CN-MN,CN Miền Nam,chi_nhanh,,0
+KV-HN,KV Hà Nội,khu_vuc,,0
+KV-HPQN,KV Hải Phòng – Quảng Ninh,khu_vuc,,0
+KV-TBAC,KV Tây Bắc,khu_vuc,,0
+KV-DBAC,KV Đông Bắc,khu_vuc,,0
+KV-BTB,KV Bắc Trung Bộ,khu_vuc,,0
+KV-DNQN,KV Đà Nẵng – Quảng Nam,khu_vuc,,0
+KV-NTB,KV Nam Trung Bộ,khu_vuc,,0
+KV-TNG,KV Tây Nguyên,khu_vuc,,0
+KV-HCM,KV TP.HCM,khu_vuc,,0
+KV-DNB,KV Đông Nam Bộ,khu_vuc,,0
+KV-TNB,KV Tây Nam Bộ,khu_vuc,,0
+BX01,BX Giáp Bát,ben_xe,Nội thành,950
+BX02,BX Mỹ Đình,ben_xe,Nội thành,1100
+BX03,BX Nước Ngầm,ben_xe,Nội thành,620
+BX04,BX Gia Lâm,ben_xe,Nội thành,540
+BX05,BX Yên Nghĩa,ben_xe,Nội thành,480
+BX06,BX Hà Đông,ben_xe,Nội thành,300
+BX07,BX Sơn Tây,ben_xe,Ngoại thành,180
+BX08,BX Thường Tín,ben_xe,Ngoại thành,90
+BX09,BX Phùng,ben_xe,Ngoại thành,70
+BX10,BX Sóc Sơn,ben_xe,Ngoại thành,110
+BX11,BX Đông Anh,ben_xe,Ngoại thành,120
+BX12,BX Mê Linh,ben_xe,Ngoại thành,60
+BX13,BX Niệm Nghĩa,ben_xe,,260
+BX14,BX Lạc Long,ben_xe,,220
+BX15,BX Thượng Lý,ben_xe,,180
+BX16,BX Bãi Cháy,ben_xe,,210
+BX17,BX Móng Cái,ben_xe,,150
+BX18,BX Điện Biên,ben_xe,,90
+BX19,BX Sơn La,ben_xe,,120
+BX20,BX Lai Châu,ben_xe,,60
+BX21,BX Lạng Sơn,ben_xe,,140
+BX22,BX Cao Bằng,ben_xe,,90
+BX23,BX Thái Nguyên,ben_xe,,200
+BX24,BX Bắc Giang,ben_xe,,170
+BX25,BX Phía Bắc Thanh Hóa,ben_xe,,260
+BX26,BX Phía Tây Thanh Hóa,ben_xe,,120
+BX27,BX Bắc Vinh,ben_xe,,230
+BX28,BX Chợ Vinh,ben_xe,,150
+BX29,BX Hà Tĩnh,ben_xe,,140
+BX30,BX Đồng Hới,ben_xe,,130
+BX31,BX Trung tâm Đà Nẵng,ben_xe,,520
+BX32,BX Tam Kỳ,ben_xe,,140
+BX33,BX Hội An,ben_xe,,110
+BX34,BX Quảng Ngãi,ben_xe,,160
+BX35,BX Quy Nhơn,ben_xe,,210
+BX36,BX Phía Nam Nha Trang,ben_xe,,240
+BX37,BX Phan Thiết,ben_xe,,190
+BX38,BX Đức Long Gia Lai,ben_xe,,180
+BX39,BX Liên tỉnh Đà Lạt,ben_xe,,260
+BX40,BX Phía Nam Huế,ben_xe,,200
+BX41,BX Miền Đông mới,ben_xe,Đông – Bắc,1250
+BX42,BX Miền Đông cũ,ben_xe,Đông – Bắc,420
+BX43,BX Ngã Tư Ga,ben_xe,Đông – Bắc,260
+BX44,BX Ký Túc Xá,ben_xe,Đông – Bắc,150
+BX45,BX Văn Thánh,ben_xe,Đông – Bắc,120
+BX46,BX An Sương,ben_xe,Tây – Tây Bắc,640
+BX47,BX Củ Chi,ben_xe,Tây – Tây Bắc,160
+BX48,BX Hóc Môn,ben_xe,Tây – Tây Bắc,110
+BX49,BX Tân Phú,ben_xe,Tây – Tây Bắc,90
+BX50,BX Miền Tây,ben_xe,Tây – Tây Bắc,1180
+BX51,BX Chợ Lớn,ben_xe,Nam,380
+BX52,BX Quận 8,ben_xe,Nam,210
+BX53,BX Bình Chánh,ben_xe,Nam,130
+BX54,BX Nhà Bè,ben_xe,Nam,70
+BX55,BX Cần Giờ,ben_xe,Nam,60
+BX56,BX Biên Hòa,ben_xe,,420
+BX57,BX Vũng Tàu,ben_xe,,380
+BX58,BX Bà Rịa,ben_xe,,160
+BX59,BX Thủ Dầu Một,ben_xe,,300
+BX60,BX Tây Ninh,ben_xe,,190
+BX61,BX Đồng Xoài,ben_xe,,130
+BX62,BX Trung tâm Cần Thơ,ben_xe,,560
+BX63,BX Mỹ Tho,ben_xe,,240
+BX64,BX Bến Tre,ben_xe,,170
+BX65,BX Vĩnh Long,ben_xe,,160
+BX66,BX Long Xuyên,ben_xe,,200
+BX67,BX Rạch Giá,ben_xe,,190
+BX68,BX Cà Mau,ben_xe,,210
+BX69,BX Sóc Trăng,ben_xe,,150

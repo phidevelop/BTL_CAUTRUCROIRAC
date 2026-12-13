@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề tài 5 · Phân tích cây quản lý phân cấp bến bãi</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#191919;--mute:#666;--line:#e3e6ea;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--green:#008a17;--soft:#eef4fc;--warn:#fff4ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:#0f3d6e;color:#fff;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header .logo{font-weight:800;font-size:20px;letter-spacing:.5px;background:#fff;color:#0f3d6e;border-radius:6px;padding:4px 10px}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .sub{font-size:12px;opacity:.8}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.ctl b{color:var(--ink);font-size:13px}
+select,input[type=number]{font:inherit;padding:6px 8px;border:1px solid #cfd5dc;border-radius:6px;background:#fff}
+input[type=range]{width:170px}
+button{font:inherit;border:1px solid #cfd5dc;background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.on{background:#0f3d6e;color:#fff;border-color:#0f3d6e}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:14px 22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpi .t{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:22px;font-weight:700;margin-top:2px}
+.kpi .s{font-size:12px;color:var(--mute)}
+.ok{color:var(--green);font-weight:600}.bad{color:#c0392b;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;padding:14px 22px 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card h2{font-size:14px;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+#treeBox{height:calc(100vh - 250px);min-height:560px;overflow:auto}
+.tabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;color:var(--mute)}
+.tabs button.act{border-bottom-color:var(--blue);color:var(--ink);font-weight:600}
+.pane{display:none;padding:12px 14px;max-height:calc(100vh - 300px);min-height:520px;overflow:auto}
+.pane.act{display:block}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+th{background:#f1f4f8;font-weight:600}
+td.l{text-align:left}
+tr.flag td{background:var(--warn)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5}
+.box{background:var(--soft);border-left:4px solid var(--blue);padding:8px 12px;border-radius:4px;margin:10px 0;font-size:13px;line-height:1.55}
+.box.o{background:var(--warn);border-left-color:var(--orange)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.info{font-size:13px;line-height:1.6}
+.queue{font-family:Consolas,monospace;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;min-height:30px}
+.calc{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.res{font-size:14px;line-height:1.7}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.nodeTxt{font-size:11px;fill:#191919}
+.leafTxt{font-size:10.5px;fill:#333}
+@media(max-width:1100px){main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">UTH</span>
+  <div><h1>Đề tài 5 · Phân tích số lá và cấu trúc phân nhánh của cây quản lý phân cấp bến bãi</h1>
+  <div class="sub">Học phần Cấu trúc rời rạc · Chương 7: Tính chất số đỉnh, số lá của cây · GVHD: Bùi Trọng Hiếu</div></div>
+</header>
+<div class="bar">
+  <div class="ctl"><b>Bộ dữ liệu</b><select id="ds"><option value="main">Dữ liệu chính (84 đỉnh · 69 bến)</option><option value="vidu1">Ví dụ 1 trong đề (10 đỉnh)</option><option value="vidu2">Ví dụ 2 – bảng trích đoạn (6 đỉnh)</option></select></div>
+  <div class="ctl"><b>Ngưỡng τ: <span id="tauV">0,30</span></b><input id="tau" type="range" min="0.05" max="0.8" step="0.05" value="0.3"><span>CV &gt; τ ⇒ tầng bị xem là lệch</span></div>
+  <div class="ctl"><b>Hệ số dải k: <span id="kV">1,0</span></b><input id="k" type="range" min="0.5" max="2" step="0.25" value="1"><span>đơn vị lệch nếu ngoài TB ± kσ</span></div>
+  <div class="ctl"><b>Hiển thị cây</b><div><button id="vBefore" class="on">Hiện tại</button> <button id="vAfter">Sau tái cân bằng</button></div></div>
+  <div class="ctl"><b>Tải dữ liệu CSV khác</b><span style="display:flex;gap:10px;align-items:center">units: <input type="file" id="fU" accept=".csv" style="width:190px"> edges: <input type="file" id="fE" accept=".csv" style="width:190px"></span></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<main>
+  <section class="card">
+    <h2><span id="treeTitle">Cây quản lý phân cấp</span><span class="legend"><span><span class="dot" style="background:var(--blue)"></span>Đỉnh trong</span><span><span class="dot" style="background:var(--orange)"></span>Lá (bến xe)</span><span><span class="dot" style="background:#fff;border:2px solid #191919"></span>Đơn vị lệch</span><span><span class="dot" style="background:#fff;border:2px solid var(--green)"></span>Đơn vị mới</span></span></h2>
+    <div id="treeBox"><svg id="tree"></svg></div>
+  </section>
+  <section class="card">
+    <div class="tabs" id="tabs">
+      <button data-p="pLevels" class="act">Thống kê tầng</button>
+      <button data-p="pFan">Fan-out &amp; đề xuất</button>
+      <button data-p="pMary">Cây m-phân</button>
+      <button data-p="pBfs">BFS từng bước</button>
+      <button data-p="pNode">Chi tiết đỉnh</button>
+      <button data-p="pProof">Vấn đáp</button>
+    </div>
+    <div class="pane act" id="pLevels"></div>
+    <div class="pane" id="pFan"></div>
+    <div class="pane" id="pMary">
+      <div class="calc">
+        <div class="ctl"><b>Số lá L</b><input type="number" id="mL" value="69" min="1" style="width:90px"></div>
+        <div class="ctl"><b>m</b><input type="number" id="mM" value="5" min="2" style="width:70px"></div>
+        <div class="ctl"><b>h thực tế</b><input type="number" id="mH" value="3" min="0" style="width:70px"></div>
+      </div>
+      <div class="res" id="mRes"></div>
+      <div id="mTable"></div>
+    </div>
+    <div class="pane" id="pBfs">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button id="bReset">⏮ Đầu</button><button id="bPrev">◀ Lùi</button><button id="bNext" class="pri">Bước ▶</button><button id="bPlay">▶ Chạy</button><button id="bEnd">Cuối ⏭</button></div>
+      <div class="info" id="bInfo"></div>
+      <div class="queue" id="bQueue"></div>
+      <div id="bTable"></div>
+    </div>
+    <div class="pane" id="pNode"><p class="note">Nhấp vào một đỉnh trên cây để xem số con, số lá của cây con, lượt xe và đường đi từ gốc.</p><div id="nodeInfo"></div></div>
+    <div class="pane" id="pProof"></div>
+  </section>
+</main>
+<script>
+const DATA = __DATA__;
+const KIND = {tru_so:"Trụ sở chính",chi_nhanh:"Chi nhánh vùng",khu_vuc:"Khu vực",ben_xe:"Bến xe"};
+const vn = (x, d=2) => (x===null||x===undefined||isNaN(x)) ? "-" : x.toFixed(d).replace(".", ",");
+const fmtInt = x => x.toLocaleString("vi-VN");
+let state = {ds:"main", tau:0.3, k:1, view:"before", bfs:0, playing:null, selected:null};
+let T = null, R = null;
+
+function buildTree(d){
+  const units = {}; d.units.forEach(u => units[u.id] = u);
+  const children = {}, parent = {}; Object.keys(units).forEach(u => children[u] = []);
+  const seen = new Set();
+  for (const e of d.edges){
+    const p = e.parent, c = e.child;
+    if (!(p in units) || !(c in units)) throw new Error(`Cạnh (${p}, ${c}) chứa mã không tồn tại`);
+    if (p === c) throw new Error(`Khuyên tại ${p}`);
+    if (seen.has(p+"|"+c)) throw new Error(`Cạnh (${p}, ${c}) bị lặp`);
+    if (c in parent) throw new Error(`Đỉnh ${c} có hai cha`);
+    seen.add(p+"|"+c); parent[c] = p; children[p].push(c);
+  }
+  const roots = Object.keys(units).filter(u => !(u in parent));
+  if (roots.length !== 1) throw new Error(`Cây phải có đúng 1 gốc (tìm thấy ${roots.length})`);
+  const root = roots[0], depth = {[root]:0}, order = [], steps = [];
+  const q = [root];
+  while (q.length){
+    const u = q.shift(); order.push(u); const pushed = [];
+    for (const v of children[u]) { depth[v] = depth[u] + 1; q.push(v); pushed.push(v); }
+    steps.push({node:u, depth:depth[u], pushed, queue:[...q]});
+  }
+  if (order.length !== Object.keys(units).length) throw new Error("Không liên thông hoặc có chu trình");
+  if (d.edges.length !== order.length - 1) throw new Error("Vi phạm |E| = |V| − 1");
+  const t = {units, children, parent, root, depth, order, steps, edges:d.edges.map(e=>[e.parent,e.child])};
+  t.isLeaf = u => children[u].length === 0;
+  t.height = Math.max(...order.map(u => depth[u]));
+  t.levels = []; for (let i=0;i<=t.height;i++) t.levels.push([]); order.forEach(u => t.levels[depth[u]].push(u));
+  t.leaves = order.filter(t.isLeaf); t.internals = order.filter(u => !t.isLeaf(u));
+  t.leafCount = {}; t.trips = {};
+  [...order].reverse().forEach(u => {
+    t.leafCount[u] = t.isLeaf(u) ? 1 : children[u].reduce((s,c)=>s+t.leafCount[c],0);
+    t.trips[u] = t.isLeaf(u) ? (units[u].trips_per_day||0) : children[u].reduce((s,c)=>s+t.trips[c],0);
+  });
+  t.degree = u => children[u].length + (u===root?0:1);
+  return t;
+}
+
+function meanStd(v){ const n=v.length, m=v.reduce((a,b)=>a+b,0)/n; const ss=v.reduce((a,b)=>a+(b-m)**2,0); return [m, Math.sqrt(ss/n), n>1?Math.sqrt(ss/(n-1)):0]; }
+
+function fanoutStats(t){
+  const out = [];
+  t.levels.forEach((nodes, d) => {
+    const fo = {}; nodes.filter(u => !t.isLeaf(u)).forEach(u => fo[u] = t.children[u].length);
+    const vals = Object.values(fo); if (!vals.length) return;
+    const [m, s, ss] = meanStd(vals);
+    out.push({depth:d, fo, mean:m, std:s, stdS:ss, cv:s/m, min:Math.min(...vals), max:Math.max(...vals)});
+  });
+  return out;
+}
+function flags(st, tau, k){
+  if (st.cv <= tau) return {};
+  const lo = st.mean - k*st.std, hi = st.mean + k*st.std, f = {};
+  for (const [u, v] of Object.entries(st.fo)) { if (v > hi) f[u] = "quá tải"; else if (v < lo) f[u] = "quá ít"; }
+  return f;
+}
+
+function rebuild(root, units, children){
+  const ul = [], el = [], q = [root];
+  while (q.length){ const u = q.shift(); ul.push(units[u]); children[u].forEach(c => el.push({parent:u, child:c})); q.push(...children[u]); }
+  return buildTree({units:ul, edges:el});
+}
+function evenGroups(items, k){ const q=Math.floor(items.length/k), r=items.length%k, out=[]; let i=0; for(let j=0;j<k;j++){const s=q+(j<r?1:0); out.push(items.slice(i,i+s)); i+=s;} return out; }
+
+function propose(t, tau, k){
+  const units = {...t.units}, children = {}, parent = {...t.parent}, props = [];
+  Object.keys(t.children).forEach(u => children[u] = [...t.children[u]]);
+  const replace = (p, old, news) => { const l = children[p], i = l.indexOf(old); children[p] = [...l.slice(0,i), ...news, ...l.slice(i+1)]; };
+  const depths = fanoutStats(t).map(s => s.depth).sort((a,b)=>b-a);
+  for (const depth of depths){
+    const cur = rebuild(t.root, units, children);
+    const st = fanoutStats(cur).find(s => s.depth === depth);
+    if (!st || st.cv <= tau) continue;
+    const lo = st.mean - k*st.std, hi = st.mean + k*st.std, target = Math.max(2, Math.round(st.mean));
+    for (const [u, f] of Object.entries(st.fo).sort((a,b)=>b[1]-a[1])){
+      if (f <= hi) continue;
+      const kids = children[u], labels = kids.map(c => units[c].cluster || "");
+      let groups, how;
+      const cl = {}; kids.forEach((c,i) => (cl[labels[i]] = cl[labels[i]] || []).push(c));
+      const cg = Object.entries(cl);
+      if (labels.every(x => x) && cg.length > 1 && cg.every(([,g]) => g.length <= hi)) { groups = cg; how = "theo cụm địa lý"; }
+      else { groups = evenGroups(kids, Math.ceil(f/target)).map((g,j)=>[String(j+1), g]); how = "chia đều"; }
+      const ids = [];
+      groups.forEach(([lab, g], j) => {
+        const nid = `${u}-${j+1}`;
+        units[nid] = {id:nid, name:`${units[u].name} – ${how==="chia đều"?"nhóm "+lab:lab}`, kind:units[u].kind, cluster:"", trips_per_day:0};
+        children[nid] = [...g]; g.forEach(c => parent[c] = nid); parent[nid] = parent[u]; ids.push(nid);
+      });
+      replace(parent[u], u, ids); delete units[u]; delete children[u]; delete parent[u];
+      props.push({action:"Tách", depth, names:[t.units[u].name], before:[f], after:groups.map(g=>g[1].length), ids, how, reason:`${f} > TB + ${vn(k,2).replace(/,?0+$/,"")}σ = ${vn(hi)}`});
+    }
+    const merged = new Set();
+    for (const [x, f] of Object.entries(st.fo).sort((a,b)=>a[1]-b[1])){
+      if (f >= lo || merged.has(x) || !(x in units)) continue;
+      const p = parent[x];
+      const cands = children[p].filter(y => y!==x && (y in st.fo) && !merged.has(y) && st.fo[y] <= hi && st.fo[y] + f <= hi);
+      if (!cands.length) continue;
+      const y = cands.reduce((a,b) => st.fo[a] <= st.fo[b] ? a : b);
+      const nid = `${y}+${x.split("-").slice(1).join("-")}`;
+      units[nid] = {id:nid, name:`${units[y].name} + ${units[x].name.replace("KV ","")}`, kind:units[y].kind, cluster:"", trips_per_day:0};
+      children[nid] = [...children[y], ...children[x]]; children[nid].forEach(c => parent[c] = nid); parent[nid] = p;
+      replace(p, y, [nid]); children[p] = children[p].filter(z => z !== x);
+      for (const z of [x, y]) { delete units[z]; delete children[z]; delete parent[z]; }
+      merged.add(x); merged.add(y);
+      props.push({action:"Gộp", depth, names:[t.units[x].name, t.units[y].name], before:[f, st.fo[y]], after:[children[nid].length], ids:[nid], how:"cùng cha", reason:`${f} < TB − kσ = ${vn(lo)}`});
+    }
+  }
+  return {props, tree: rebuild(t.root, units, children)};
+}
+
+function minHeight(m, L){ let h=0, c=1; while (c < L){ c*=m; h++; } return h; }
+
+function compute(){
+  const d = state.ds === "csv" ? state.csv : DATA[state.ds];
+  T = buildTree(d);
+  R = propose(T, state.tau, state.k);
+}
+
+function kpis(){
+  const t = state.view === "after" ? R.tree : T;
+  const st = fanoutStats(t), cvMax = Math.max(...st.map(s=>s.cv));
+  const bal = t.leaves.every(u => t.depth[u] >= t.height - 1);
+  const items = [
+    ["Số đỉnh |V| · số cạnh |E|", `${t.order.length} · ${t.edges.length}`, `|V| = |E| + 1: <span class="${t.order.length===t.edges.length+1?"ok":"bad"}">${t.order.length===t.edges.length+1?"đúng":"sai"}</span>`],
+    ["Đỉnh trong I · Lá L", `${t.internals.length} · ${t.leaves.length}`, `I + L = ${t.internals.length + t.leaves.length}`],
+    ["Chiều cao h", `${t.height}`, `${t.height+1} tầng · cân bằng: ${bal?'<span class="ok">có</span>':'<span class="bad">không</span>'}`],
+    ["Fan-out lớn nhất", `${Math.max(...t.internals.map(u=>t.children[u].length))}`, `fan-out TB toàn cây = ${vn(t.edges.length/t.internals.length)}`],
+    ["CV lớn nhất các tầng", vn(cvMax), cvMax > state.tau ? `<span class="bad">vượt τ = ${vn(state.tau)}</span>` : `<span class="ok">≤ τ = ${vn(state.tau)}</span>`],
+  ];
+  document.getElementById("kpis").innerHTML = items.map(([a,b,c]) => `<div class="kpi"><div class="t">${a}</div><div class="v">${b}</div><div class="s">${c}</div></div>`).join("");
+}
+
+function drawTree(){
+  const t = state.view === "after" ? R.tree : T;
+  const flagged = {}; if (state.view === "before") fanoutStats(T).forEach(s => Object.assign(flagged, flags(s, state.tau, state.k)));
+  const newIds = new Set(state.view === "after" ? R.props.flatMap(p => p.ids) : []);
+  const bfsStep = state.bfs, bfsActive = document.querySelector('#tabs button[data-p="pBfs"]').classList.contains("act") && state.view === "before";
+  const done = new Set(), inQ = new Set(); let cur = null, pushed = new Set();
+  if (bfsActive && bfsStep > 0){ T.steps.slice(0, bfsStep).forEach(s => done.add(s.node)); const s = T.steps[bfsStep-1]; cur = s.node; s.queue.forEach(u => inQ.add(u)); pushed = new Set(s.pushed); }
+  const small = t.order.length <= 20;
+  const rowH = small ? 46 : 16, colW = small ? 210 : 190, padL = 20, padT = 24;
+  const y = {}; let c = 0;
+  (function place(u){ if (t.isLeaf(u)) { y[u] = padT + c*rowH; c++; return; } t.children[u].forEach(place); const ys = t.children[u].map(v=>y[v]); y[u] = (Math.min(...ys)+Math.max(...ys))/2; })(t.root);
+  const x = u => padL + t.depth[u]*colW + 6;
+  const W = padL + (t.height)*colW + 250, H = padT + c*rowH + 10;
+  const svg = document.getElementById("tree"); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  let s = "";
+  for (const [p, q] of t.edges){
+    const hot = bfsActive && p === cur && pushed.has(q);
+    const mx = (x(p)+x(q))/2;
+    s += `<path d="M${x(p)},${y[p]} C${mx},${y[p]} ${mx},${y[q]} ${x(q)},${y[q]}" fill="none" stroke="${hot?"#f47230":"#c3c9d1"}" stroke-width="${hot?2.4:1}"/>`;
+  }
+  for (const u of t.order){
+    const leaf = t.isLeaf(u), nm = t.units[u].name;
+    let fill = leaf ? "#f47230" : "#257de0";
+    if (bfsActive){ fill = u===cur ? "#f47230" : done.has(u) ? "#00b894" : inQ.has(u) ? "#257de0" : "#d5d9de"; }
+    const stroke = flagged[u] ? "#191919" : newIds.has(u) ? "#008a17" : "#fff";
+    const sw = (flagged[u]||newIds.has(u)) ? 3 : 1.5, r = leaf ? (small?8:5) : (small?11:8);
+    const sel = state.selected === u ? `<circle cx="${x(u)}" cy="${y[u]}" r="${r+5}" fill="none" stroke="#0f3d6e" stroke-dasharray="3 2"/>` : "";
+    const label = leaf ? `<text class="leafTxt" x="${x(u)+10}" y="${y[u]+4}">${nm}${t.units[u].trips_per_day?` · ${t.units[u].trips_per_day} lượt`:""}</text>`
+      : `<text class="nodeTxt" x="${x(u)+(small?14:11)}" y="${y[u]-(small?10:7)}" font-weight="600">${nm} (${t.children[u].length})${flagged[u]?` · ${flagged[u]}`:""}</text>`;
+    s += `<g style="cursor:pointer" onclick="selectNode('${u}')">${sel}<circle cx="${x(u)}" cy="${y[u]}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${label}</g>`;
+  }
+  svg.innerHTML = s;
+  document.getElementById("treeTitle").textContent = state.view === "after" ? "Cây sau tái cân bằng" : "Cây hiện tại";
+}
+
+function levelsPane(){
+  const t = state.view === "after" ? R.tree : T, st = {}; fanoutStats(t).forEach(s => st[s.depth] = s);
+  let h = `<table><tr><th>Tầng</th><th>Số đỉnh</th><th>Đỉnh trong</th><th>Lá</th><th>Σ số con</th><th>Fan-out TB</th><th>σ</th><th>CV</th><th>Đánh giá</th></tr>`;
+  let tot = [0,0,0,0];
+  t.levels.forEach((nodes, d) => {
+    const inner = nodes.filter(u=>!t.isLeaf(u)), sc = inner.reduce((a,u)=>a+t.children[u].length,0), s = st[d];
+    tot[0]+=nodes.length; tot[1]+=inner.length; tot[2]+=nodes.length-inner.length; tot[3]+=sc;
+    const ev = s ? (s.cv > state.tau ? '<span class="bad">lệch</span>' : '<span class="ok">đồng đều</span>') : "-";
+    h += `<tr${s && s.cv>state.tau?' class="flag"':""}><td>${d}</td><td>${nodes.length}</td><td>${inner.length}</td><td>${nodes.length-inner.length}</td><td>${sc}</td><td>${s?vn(s.mean):"-"}</td><td>${s?vn(s.std):"-"}</td><td>${s?vn(s.cv):"-"}</td><td>${ev}</td></tr>`;
+  });
+  h += `<tr><th>Tổng</th><th>${tot[0]}</th><th>${tot[1]}</th><th>${tot[2]}</th><th>${tot[3]}</th><th colspan="4"></th></tr></table>`;
+  const E = t.edges.length, V = t.order.length, I = t.internals.length, L = t.leaves.length, deg = t.order.reduce((a,u)=>a+t.degree(u),0);
+  const chk = [["|V| = |E| + 1", V, E+1], ["|V| = I + L", V, I+L], ["Σ số con = |E|", tot[3], E], ["Σ deg(v) = 2|E|", deg, 2*E]];
+  h += `<h3 style="font-size:13px;margin:14px 0 6px">Kiểm chứng công thức</h3><table><tr><th>Công thức</th><th>Vế trái</th><th>Vế phải</th><th>Kết luận</th></tr>` +
+    chk.map(([n,a,b]) => `<tr><td class="l">${n}</td><td>${a}</td><td>${b}</td><td class="${a===b?"ok":"bad"}">${a===b?"Đúng":"Sai"}</td></tr>`).join("") + `</table>`;
+  if (t.levels.length > 1 && t.levels[1].length){
+    h += `<h3 style="font-size:13px;margin:14px 0 6px">Phân bố theo đơn vị tầng 1</h3><table><tr><th>Đơn vị</th><th>Con trực tiếp</th><th>Số lá cây con</th><th>Tỷ trọng</th><th>Lượt xe/ngày</th></tr>` +
+      t.levels[1].map(u => `<tr><td class="l">${t.units[u].name}</td><td>${t.children[u].length}</td><td>${t.leafCount[u]}</td><td>${vn(100*t.leafCount[u]/L,1)}%</td><td>${fmtInt(t.trips[u])}</td></tr>`).join("") + `</table>`;
+  }
+  document.getElementById("pLevels").innerHTML = h;
+}
+
+function barSvg(t, st, tau, k){
+  const items = Object.entries(st.fo).sort((a,b)=>b[1]-a[1]);
+  const W = 560, H = 250, pl = 34, pb = 100, pt = 14, bw = (W-pl-50)/items.length;
+  const ymax = Math.max(st.max, st.mean + k*st.std) + 2, Y = v => pt + (H-pb-pt)*(1 - v/ymax);
+  const lo = Math.max(0, st.mean - k*st.std), hi = st.mean + k*st.std, fl = flags(st, tau, k);
+  let s = `<svg style="display:block" width="${W}" height="${H}"><rect x="${pl}" y="${Y(hi)}" width="${W-pl-50}" height="${Y(lo)-Y(hi)}" fill="#eeeeee"/>`;
+  for (let v=0; v<=ymax; v+= ymax>20?5:2) s += `<text x="${pl-6}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#666">${v}</text>`;
+  items.forEach(([u, v], i) => {
+    const x0 = pl + i*bw + bw*0.18, w = bw*0.64;
+    s += `<rect x="${x0}" y="${Y(v)}" width="${w}" height="${Y(0)-Y(v)}" rx="3" fill="${fl[u]?"#f47230":"#257de0"}"><title>${t.units[u].name}: ${v}</title></rect>`;
+    s += `<text x="${x0+w/2}" y="${Y(v)-3}" font-size="10" text-anchor="middle">${v}</text>`;
+    s += `<text transform="translate(${x0+w/2},${H-pb+10}) rotate(40)" font-size="10" fill="#444">${t.units[u].name.replace("KV ","").replace("CN ","")}</text>`;
+  });
+  s += `<line x1="${pl}" x2="${W-50}" y1="${Y(st.mean)}" y2="${Y(st.mean)}" stroke="#666" stroke-dasharray="4 3"/><text x="${W-52}" y="${Y(st.mean)-4}" font-size="10" text-anchor="end" fill="#666">TB = ${vn(st.mean)}</text></svg>`;
+  return s;
+}
+
+function fanPane(){
+  const sa = fanoutStats(T), sb = {}; fanoutStats(R.tree).forEach(s => sb[s.depth] = s);
+  const worst = sa.reduce((a,b) => b.cv > a.cv ? b : a);
+  let h = `<div class="box">Tầng lệch nhất là <b>tầng ${worst.depth}</b>: TB = ${vn(worst.mean)}, σ = ${vn(worst.std)}, CV = <b>${vn(worst.cv)}</b>. Vùng xám là TB ± ${vn(state.k,2).replace(/,?0+$/,"")}σ = [${vn(worst.mean-state.k*worst.std)}; ${vn(worst.mean+state.k*worst.std)}].</div>`;
+  h += `<div style="font-size:13px;font-weight:600;margin-top:6px">Trước tái cân bằng</div>` + barSvg(T, worst, state.tau, state.k);
+  if (sb[worst.depth]) h += `<div style="font-size:13px;font-weight:600;margin-top:6px">Sau tái cân bằng</div>` + barSvg(R.tree, sb[worst.depth], state.tau, state.k);
+  if (!R.props.length) h += `<div class="box o">Với τ = ${vn(state.tau)} không có tầng nào bị xem là lệch, nên không có đề xuất.</div>`;
+  else {
+    h += `<h3 style="font-size:13px;margin:12px 0 6px">Đề xuất</h3><table><tr><th>#</th><th>Loại</th><th>Đơn vị</th><th>Lý do</th><th>Kết quả</th><th>Cách chia</th></tr>` +
+      R.props.map((p,i) => `<tr><td>${i+1}</td><td>${p.action}</td><td class="l">${p.names.join(" + ")}</td><td class="l">${p.reason}</td><td>${p.after.join(" + ")}</td><td>${p.how}</td></tr>`).join("") + `</table>`;
+    h += `<table style="margin-top:10px"><tr><th>Tầng</th><th>σ trước</th><th>σ sau</th><th>CV trước</th><th>CV sau</th></tr>` +
+      sa.map(s => `<tr><td>${s.depth}</td><td>${vn(s.std)}</td><td>${sb[s.depth]?vn(sb[s.depth].std):"-"}</td><td>${vn(s.cv)}</td><td>${sb[s.depth]?vn(sb[s.depth].cv):"-"}</td></tr>`).join("") + `</table>`;
+    h += `<p class="note">Cây sau đề xuất: |V| = ${R.tree.order.length}, |E| = ${R.tree.edges.length}, I = ${R.tree.internals.length}, L = ${R.tree.leaves.length} (giữ nguyên số bến), h = ${R.tree.height}.</p>`;
+  }
+  document.getElementById("pFan").innerHTML = h;
+}
+
+function maryPane(){
+  const L = Math.max(1, +document.getElementById("mL").value|0), m = Math.max(2, +document.getElementById("mM").value|0), H = Math.max(0, +document.getElementById("mH").value|0);
+  const I = Math.ceil((L-1)/(m-1)), Lf = (m-1)*I + 1, hm = minHeight(m, L);
+  document.getElementById("mRes").innerHTML = `<div class="box">I = ⌈(L − 1)/(m − 1)⌉ = ⌈${L-1}/${m-1}⌉ = <b>${I}</b> đơn vị quản lý · n = m·I + 1 = <b>${m*I+1}</b><br>` +
+    `${(L-1)%(m-1)===0 ? `(L − 1) chia hết cho (m − 1) ⇒ tồn tại cây ${m}-phân đầy đủ có đúng ${L} lá.` : `(L − 1) không chia hết cho (m − 1) ⇒ phải bù <b>${Lf-L}</b> lá (thành ${Lf}) mới có cây ${m}-phân đầy đủ.`}<br>` +
+    `h ≥ ⌈log<sub>${m}</sub> ${L}⌉ = <b>${hm}</b> vì ${m}<sup>${Math.max(hm-1,0)}</sup> = ${m**Math.max(hm-1,0)} &lt; ${L} ≤ ${m**hm} = ${m}<sup>${hm}</sup>${H?` · với h = ${H}: m<sup>h</sup> = ${m**H} ${m**H>=L?"≥":"<"} ${L} ⇒ ${m**H>=L?"đủ chỗ":"<b>phải thêm tầng</b>"}`:""}</div>`;
+  let h = `<table><tr><th>m</th><th>I cần</th><th>n</th><th>L đầy đủ</th><th>Lá bù</th><th>h tối thiểu</th><th>m<sup>h</sup> (h = ${H})</th></tr>`;
+  for (let mm=2; mm<=8; mm++){ const ii = Math.ceil((L-1)/(mm-1)), lf=(mm-1)*ii+1, hh=minHeight(mm,L);
+    h += `<tr${mm===m?' class="flag"':""}><td>${mm}</td><td>${ii}</td><td>${mm*ii+1}</td><td>${lf}</td><td>${lf-L}</td><td>${hh}${H&&hh>H?" ⚠":""}</td><td>${fmtInt(mm**H)}</td></tr>`; }
+  document.getElementById("mTable").innerHTML = h + `</table><p class="note">⚠: cần nhiều tầng hơn h hiện tại. Công thức: L = (m − 1)·I + 1 (đếm cạnh hai cách: |E| = m·I = I + L − 1); L ≤ m<sup>h</sup> (quy nạp theo h).</p>`;
+}
+
+function bfsPane(){
+  const s = state.bfs, st = T.steps;
+  document.getElementById("bInfo").innerHTML = s === 0 ? `Bắt đầu: đưa gốc <b>${T.units[T.root].name}</b> vào hàng đợi, d[gốc] = 0. Bấm “Bước” để lấy từng đỉnh ra.` :
+    `Bước <b>${s}/${st.length}</b>: lấy <b>${T.units[st[s-1].node].name}</b> (tầng ${st[s-1].depth}) · đưa vào hàng đợi: ${st[s-1].pushed.length ? st[s-1].pushed.map(u=>T.units[u].name).join(", ") + ` với d = ${st[s-1].depth+1}` : "không có (đỉnh là lá)"}`;
+  const q = s === 0 ? [T.root] : st[s-1].queue;
+  document.getElementById("bQueue").textContent = "Hàng đợi: [" + q.map(u => u).join(", ") + "]";
+  const rows = st.slice(0, Math.max(s, 0)).slice(-12);
+  document.getElementById("bTable").innerHTML = `<table><tr><th>Bước</th><th>Lấy ra</th><th>Tầng</th><th>Đưa vào</th><th>Hàng đợi sau bước</th></tr>` +
+    rows.map((r) => `<tr><td>${st.indexOf(r)+1}</td><td>${r.node}</td><td>${r.depth}</td><td class="l">${r.pushed.join(", ")||"-"}</td><td class="l">${r.queue.slice(0,8).join(", ")}${r.queue.length>8?" …":""}</td></tr>`).join("") + `</table>` +
+    `<p class="note">Mỗi đỉnh vào và ra hàng đợi đúng một lần, mỗi cạnh được xét một lần ⇒ O(|V| + |E|) = O(|V|). Bảng chỉ hiện 12 bước gần nhất.</p>`;
+}
+
+function selectNode(u){
+  state.selected = u;
+  const t = state.view === "after" ? R.tree : T;
+  if (!(u in t.units)) return;
+  const path = []; let x = u; while (x !== undefined){ path.unshift(t.units[x].name); x = t.parent[x]; }
+  const un = t.units[u];
+  document.getElementById("nodeInfo").innerHTML = `<div class="info"><b style="font-size:15px">${un.name}</b> <span class="note">(${u} · ${KIND[un.kind]})</span><br>` +
+    `Tầng: <b>${t.depth[u]}</b> · Bậc: <b>${t.degree(u)}</b> · Số con trực tiếp (fan-out): <b>${t.children[u].length}</b><br>` +
+    `Số lá trong cây con: <b>${t.leafCount[u]}</b> · Lượt xe/ngày (tổng cây con): <b>${fmtInt(t.trips[u])}</b>${un.cluster?` · Cụm: <b>${un.cluster}</b>`:""}<br>` +
+    `Đường đi từ gốc: ${path.join(" → ")}</div>` +
+    (t.children[u].length ? `<table style="margin-top:8px"><tr><th>Con</th><th>Loại</th><th>Số lá</th><th>Lượt xe</th></tr>` + t.children[u].map(c => `<tr><td class="l">${t.units[c].name}</td><td>${KIND[t.units[c].kind]}</td><td>${t.leafCount[c]}</td><td>${fmtInt(t.trips[c])}</td></tr>`).join("") + `</table>` : "");
+  openTab("pNode"); drawTree();
+}
+
+function proofPane(){
+  document.getElementById("pProof").innerHTML = `
+  <div class="box"><b>Định lý 1. |V| = |E| + 1.</b> Mỗi đỉnh khác gốc có đúng một cha; ghép đỉnh v với cạnh (cha(v), v) là song ánh giữa V \\ {gốc} và E.</div>
+  <div class="box"><b>Định lý 2. Σ deg(v) = 2|E|.</b> Mỗi cạnh có hai đầu mút nên được đếm hai lần.</div>
+  <div class="box"><b>Định lý 3. Cây m-phân đầy đủ: L = (m − 1)·I + 1.</b> Đếm cạnh hai cách: |E| = m·I (mỗi đỉnh trong có m con) và |E| = |V| − 1 = I + L − 1.</div>
+  <div class="box"><b>Định lý 4. Cây m-phân chiều cao h: L ≤ m<sup>h</sup> ⇒ h ≥ ⌈log<sub>m</sub> L⌉.</b> Quy nạp: gốc có tối đa m cây con, mỗi cây con chiều cao ≤ h − 1 có ≤ m<sup>h−1</sup> lá.</div>
+  <div class="box o"><b>Vì sao dùng CV?</b> CV = σ/TB là độ lệch tương đối, so sánh được các tầng có trung bình khác nhau. σ dùng mẫu số n vì có dữ liệu toàn bộ đơn vị (tổng thể), không phải mẫu.</div>
+  <div class="box o"><b>Vì sao tính h tối thiểu bằng số nguyên?</b> Máy tính cho log<sub>5</sub>125 = 3,0000000000000004 nên ⌈·⌉ ra 4 (sai). Vòng lặp nhân m cho đến khi m<sup>h</sup> ≥ L luôn chính xác.</div>`;
+}
+
+function openTab(id){
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("act", b.dataset.p === id));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("act", p.id === id));
+  drawTree();
+}
+
+function renderAll(){
+  try { compute(); } catch(e){ alert("Dữ liệu không phải cây hợp lệ: " + e.message); return; }
+  if (state.ds !== "main") { document.getElementById("mL").value = T.leaves.length; document.getElementById("mH").value = T.height; }
+  kpis(); drawTree(); levelsPane(); fanPane(); maryPane(); bfsPane(); proofPane();
+}
+
+document.getElementById("ds").onchange = e => { state.ds = e.target.value; state.bfs = 0; state.selected = null; if (state.ds==="main"){document.getElementById("mL").value=69;document.getElementById("mH").value=3;} renderAll(); };
+document.getElementById("tau").oninput = e => { state.tau = +e.target.value; document.getElementById("tauV").textContent = vn(state.tau); renderAll(); };
+document.getElementById("k").oninput = e => { state.k = +e.target.value; document.getElementById("kV").textContent = vn(state.k,2).replace(/0$/,""); renderAll(); };
+document.getElementById("vBefore").onclick = () => { state.view = "before"; document.getElementById("vBefore").classList.add("on"); document.getElementById("vAfter").classList.remove("on"); renderAll(); };
+document.getElementById("vAfter").onclick = () => { state.view = "after"; document.getElementById("vAfter").classList.add("on"); document.getElementById("vBefore").classList.remove("on"); renderAll(); };
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => openTab(b.dataset.p));
+["mL","mM","mH"].forEach(id => document.getElementById(id).oninput = maryPane);
+const bfsGo = n => { state.bfs = Math.max(0, Math.min(T.steps.length, n)); bfsPane(); drawTree(); };
+document.getElementById("bNext").onclick = () => bfsGo(state.bfs+1);
+document.getElementById("bPrev").onclick = () => bfsGo(state.bfs-1);
+document.getElementById("bReset").onclick = () => bfsGo(0);
+document.getElementById("bEnd").onclick = () => bfsGo(T.steps.length);
+document.getElementById("bPlay").onclick = e => {
+  if (state.playing){ clearInterval(state.playing); state.playing = null; e.target.textContent = "▶ Chạy"; return; }
+  e.target.textContent = "⏸ Dừng";
+  state.playing = setInterval(() => { if (state.bfs >= T.steps.length){ clearInterval(state.playing); state.playing=null; e.target.textContent="▶ Chạy"; return; } bfsGo(state.bfs+1); }, T.steps.length > 30 ? 180 : 700);
+};
+function parseCsv(text){ const lines = text.replace(/\r/g,"").split("\n").filter(Boolean); const hd = lines[0].split(",").map(s=>s.trim()); return lines.slice(1).map(l => { const c = l.split(","); const o = {}; hd.forEach((h,i)=>o[h]=(c[i]||"").trim()); return o; }); }
+function tryCsv(){
+  const fu = document.getElementById("fU").files[0], fe = document.getElementById("fE").files[0];
+  if (!fu || !fe) return;
+  Promise.all([fu.text(), fe.text()]).then(([a,b]) => {
+    const units = parseCsv(a).map(r => ({id:r.id, name:r.name||r.id, kind:r.kind||"khu_vuc", cluster:r.cluster||"", trips_per_day:+(r.trips_per_day||0)}));
+    state.csv = {units, edges: parseCsv(b)}; state.ds = "csv"; state.bfs = 0;
+    const sel = document.getElementById("ds"); if (![...sel.options].some(o=>o.value==="csv")) sel.add(new Option("CSV đã tải lên","csv")); sel.value = "csv";
+    renderAll();
+  });
+}
+document.getElementById("fU").onchange = tryCsv; document.getElementById("fE").onchange = tryCsv;
+renderAll();
+</script>
+</body>
+</html>

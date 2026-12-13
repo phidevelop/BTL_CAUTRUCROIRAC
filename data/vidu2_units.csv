@@ -1,0 +1,7 @@
+id,name,kind,cluster,trips_per_day
+TS,Trụ sở chính,tru_so,,0
+MB,Chi nhánh Miền Bắc,chi_nhanh,,0
+MT,Chi nhánh Miền Trung,chi_nhanh,,0
+MN,Chi nhánh Miền Nam,chi_nhanh,,0
+A,Bến xe A,ben_xe,,0
+B,Bến xe B,ben_xe,,0

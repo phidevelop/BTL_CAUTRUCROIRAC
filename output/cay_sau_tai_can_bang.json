@@ -1,0 +1,949 @@
+{
+ "root": "TS",
+ "units": [
+  {
+   "id": "TS",
+   "name": "Trụ sở chính",
+   "kind": "tru_so",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "CN-MB",
+   "name": "CN Miền Bắc",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "CN-MT",
+   "name": "CN Miền Trung",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "CN-MN",
+   "name": "CN Miền Nam",
+   "kind": "chi_nhanh",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-HN-1",
+   "name": "KV Hà Nội – Nội thành",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-HN-2",
+   "name": "KV Hà Nội – Ngoại thành",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-HPQN",
+   "name": "KV Hải Phòng – Quảng Ninh",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-TBAC",
+   "name": "KV Tây Bắc",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-DBAC",
+   "name": "KV Đông Bắc",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-BTB",
+   "name": "KV Bắc Trung Bộ",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-DNQN",
+   "name": "KV Đà Nẵng – Quảng Nam",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-NTB+TNG",
+   "name": "KV Nam Trung Bộ + Tây Nguyên",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "BX40",
+   "name": "BX Phía Nam Huế",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 200
+  },
+  {
+   "id": "KV-HCM-1",
+   "name": "KV TP.HCM – Đông – Bắc",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-HCM-2",
+   "name": "KV TP.HCM – Tây – Tây Bắc",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-HCM-3",
+   "name": "KV TP.HCM – Nam",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-DNB",
+   "name": "KV Đông Nam Bộ",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "KV-TNB",
+   "name": "KV Tây Nam Bộ",
+   "kind": "khu_vuc",
+   "cluster": "",
+   "trips_per_day": 0
+  },
+  {
+   "id": "BX01",
+   "name": "BX Giáp Bát",
+   "kind": "ben_xe",
+   "cluster": "Nội thành",
+   "trips_per_day": 950
+  },
+  {
+   "id": "BX02",
+   "name": "BX Mỹ Đình",
+   "kind": "ben_xe",
+   "cluster": "Nội thành",
+   "trips_per_day": 1100
+  },
+  {
+   "id": "BX03",
+   "name": "BX Nước Ngầm",
+   "kind": "ben_xe",
+   "cluster": "Nội thành",
+   "trips_per_day": 620
+  },
+  {
+   "id": "BX04",
+   "name": "BX Gia Lâm",
+   "kind": "ben_xe",
+   "cluster": "Nội thành",
+   "trips_per_day": 540
+  },
+  {
+   "id": "BX05",
+   "name": "BX Yên Nghĩa",
+   "kind": "ben_xe",
+   "cluster": "Nội thành",
+   "trips_per_day": 480
+  },
+  {
+   "id": "BX06",
+   "name": "BX Hà Đông",
+   "kind": "ben_xe",
+   "cluster": "Nội thành",
+   "trips_per_day": 300
+  },
+  {
+   "id": "BX07",
+   "name": "BX Sơn Tây",
+   "kind": "ben_xe",
+   "cluster": "Ngoại thành",
+   "trips_per_day": 180
+  },
+  {
+   "id": "BX08",
+   "name": "BX Thường Tín",
+   "kind": "ben_xe",
+   "cluster": "Ngoại thành",
+   "trips_per_day": 90
+  },
+  {
+   "id": "BX09",
+   "name": "BX Phùng",
+   "kind": "ben_xe",
+   "cluster": "Ngoại thành",
+   "trips_per_day": 70
+  },
+  {
+   "id": "BX10",
+   "name": "BX Sóc Sơn",
+   "kind": "ben_xe",
+   "cluster": "Ngoại thành",
+   "trips_per_day": 110
+  },
+  {
+   "id": "BX11",
+   "name": "BX Đông Anh",
+   "kind": "ben_xe",
+   "cluster": "Ngoại thành",
+   "trips_per_day": 120
+  },
+  {
+   "id": "BX12",
+   "name": "BX Mê Linh",
+   "kind": "ben_xe",
+   "cluster": "Ngoại thành",
+   "trips_per_day": 60
+  },
+  {
+   "id": "BX13",
+   "name": "BX Niệm Nghĩa",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 260
+  },
+  {
+   "id": "BX14",
+   "name": "BX Lạc Long",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 220
+  },
+  {
+   "id": "BX15",
+   "name": "BX Thượng Lý",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 180
+  },
+  {
+   "id": "BX16",
+   "name": "BX Bãi Cháy",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 210
+  },
+  {
+   "id": "BX17",
+   "name": "BX Móng Cái",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 150
+  },
+  {
+   "id": "BX18",
+   "name": "BX Điện Biên",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 90
+  },
+  {
+   "id": "BX19",
+   "name": "BX Sơn La",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 120
+  },
+  {
+   "id": "BX20",
+   "name": "BX Lai Châu",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 60
+  },
+  {
+   "id": "BX21",
+   "name": "BX Lạng Sơn",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 140
+  },
+  {
+   "id": "BX22",
+   "name": "BX Cao Bằng",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 90
+  },
+  {
+   "id": "BX23",
+   "name": "BX Thái Nguyên",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 200
+  },
+  {
+   "id": "BX24",
+   "name": "BX Bắc Giang",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 170
+  },
+  {
+   "id": "BX25",
+   "name": "BX Phía Bắc Thanh Hóa",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 260
+  },
+  {
+   "id": "BX26",
+   "name": "BX Phía Tây Thanh Hóa",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 120
+  },
+  {
+   "id": "BX27",
+   "name": "BX Bắc Vinh",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 230
+  },
+  {
+   "id": "BX28",
+   "name": "BX Chợ Vinh",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 150
+  },
+  {
+   "id": "BX29",
+   "name": "BX Hà Tĩnh",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 140
+  },
+  {
+   "id": "BX30",
+   "name": "BX Đồng Hới",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 130
+  },
+  {
+   "id": "BX31",
+   "name": "BX Trung tâm Đà Nẵng",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 520
+  },
+  {
+   "id": "BX32",
+   "name": "BX Tam Kỳ",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 140
+  },
+  {
+   "id": "BX33",
+   "name": "BX Hội An",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 110
+  },
+  {
+   "id": "BX34",
+   "name": "BX Quảng Ngãi",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 160
+  },
+  {
+   "id": "BX35",
+   "name": "BX Quy Nhơn",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 210
+  },
+  {
+   "id": "BX36",
+   "name": "BX Phía Nam Nha Trang",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 240
+  },
+  {
+   "id": "BX37",
+   "name": "BX Phan Thiết",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 190
+  },
+  {
+   "id": "BX38",
+   "name": "BX Đức Long Gia Lai",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 180
+  },
+  {
+   "id": "BX39",
+   "name": "BX Liên tỉnh Đà Lạt",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 260
+  },
+  {
+   "id": "BX41",
+   "name": "BX Miền Đông mới",
+   "kind": "ben_xe",
+   "cluster": "Đông – Bắc",
+   "trips_per_day": 1250
+  },
+  {
+   "id": "BX42",
+   "name": "BX Miền Đông cũ",
+   "kind": "ben_xe",
+   "cluster": "Đông – Bắc",
+   "trips_per_day": 420
+  },
+  {
+   "id": "BX43",
+   "name": "BX Ngã Tư Ga",
+   "kind": "ben_xe",
+   "cluster": "Đông – Bắc",
+   "trips_per_day": 260
+  },
+  {
+   "id": "BX44",
+   "name": "BX Ký Túc Xá",
+   "kind": "ben_xe",
+   "cluster": "Đông – Bắc",
+   "trips_per_day": 150
+  },
+  {
+   "id": "BX45",
+   "name": "BX Văn Thánh",
+   "kind": "ben_xe",
+   "cluster": "Đông – Bắc",
+   "trips_per_day": 120
+  },
+  {
+   "id": "BX46",
+   "name": "BX An Sương",
+   "kind": "ben_xe",
+   "cluster": "Tây – Tây Bắc",
+   "trips_per_day": 640
+  },
+  {
+   "id": "BX47",
+   "name": "BX Củ Chi",
+   "kind": "ben_xe",
+   "cluster": "Tây – Tây Bắc",
+   "trips_per_day": 160
+  },
+  {
+   "id": "BX48",
+   "name": "BX Hóc Môn",
+   "kind": "ben_xe",
+   "cluster": "Tây – Tây Bắc",
+   "trips_per_day": 110
+  },
+  {
+   "id": "BX49",
+   "name": "BX Tân Phú",
+   "kind": "ben_xe",
+   "cluster": "Tây – Tây Bắc",
+   "trips_per_day": 90
+  },
+  {
+   "id": "BX50",
+   "name": "BX Miền Tây",
+   "kind": "ben_xe",
+   "cluster": "Tây – Tây Bắc",
+   "trips_per_day": 1180
+  },
+  {
+   "id": "BX51",
+   "name": "BX Chợ Lớn",
+   "kind": "ben_xe",
+   "cluster": "Nam",
+   "trips_per_day": 380
+  },
+  {
+   "id": "BX52",
+   "name": "BX Quận 8",
+   "kind": "ben_xe",
+   "cluster": "Nam",
+   "trips_per_day": 210
+  },
+  {
+   "id": "BX53",
+   "name": "BX Bình Chánh",
+   "kind": "ben_xe",
+   "cluster": "Nam",
+   "trips_per_day": 130
+  },
+  {
+   "id": "BX54",
+   "name": "BX Nhà Bè",
+   "kind": "ben_xe",
+   "cluster": "Nam",
+   "trips_per_day": 70
+  },
+  {
+   "id": "BX55",
+   "name": "BX Cần Giờ",
+   "kind": "ben_xe",
+   "cluster": "Nam",
+   "trips_per_day": 60
+  },
+  {
+   "id": "BX56",
+   "name": "BX Biên Hòa",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 420
+  },
+  {
+   "id": "BX57",
+   "name": "BX Vũng Tàu",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 380
+  },
+  {
+   "id": "BX58",
+   "name": "BX Bà Rịa",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 160
+  },
+  {
+   "id": "BX59",
+   "name": "BX Thủ Dầu Một",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 300
+  },
+  {
+   "id": "BX60",
+   "name": "BX Tây Ninh",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 190
+  },
+  {
+   "id": "BX61",
+   "name": "BX Đồng Xoài",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 130
+  },
+  {
+   "id": "BX62",
+   "name": "BX Trung tâm Cần Thơ",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 560
+  },
+  {
+   "id": "BX63",
+   "name": "BX Mỹ Tho",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 240
+  },
+  {
+   "id": "BX64",
+   "name": "BX Bến Tre",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 170
+  },
+  {
+   "id": "BX65",
+   "name": "BX Vĩnh Long",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 160
+  },
+  {
+   "id": "BX66",
+   "name": "BX Long Xuyên",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 200
+  },
+  {
+   "id": "BX67",
+   "name": "BX Rạch Giá",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 190
+  },
+  {
+   "id": "BX68",
+   "name": "BX Cà Mau",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 210
+  },
+  {
+   "id": "BX69",
+   "name": "BX Sóc Trăng",
+   "kind": "ben_xe",
+   "cluster": "",
+   "trips_per_day": 150
+  }
+ ],
+ "edges": [
+  {
+   "parent": "TS",
+   "child": "CN-MB"
+  },
+  {
+   "parent": "TS",
+   "child": "CN-MT"
+  },
+  {
+   "parent": "TS",
+   "child": "CN-MN"
+  },
+  {
+   "parent": "CN-MB",
+   "child": "KV-HN-1"
+  },
+  {
+   "parent": "CN-MB",
+   "child": "KV-HN-2"
+  },
+  {
+   "parent": "CN-MB",
+   "child": "KV-HPQN"
+  },
+  {
+   "parent": "CN-MB",
+   "child": "KV-TBAC"
+  },
+  {
+   "parent": "CN-MB",
+   "child": "KV-DBAC"
+  },
+  {
+   "parent": "CN-MT",
+   "child": "KV-BTB"
+  },
+  {
+   "parent": "CN-MT",
+   "child": "KV-DNQN"
+  },
+  {
+   "parent": "CN-MT",
+   "child": "KV-NTB+TNG"
+  },
+  {
+   "parent": "CN-MT",
+   "child": "BX40"
+  },
+  {
+   "parent": "CN-MN",
+   "child": "KV-HCM-1"
+  },
+  {
+   "parent": "CN-MN",
+   "child": "KV-HCM-2"
+  },
+  {
+   "parent": "CN-MN",
+   "child": "KV-HCM-3"
+  },
+  {
+   "parent": "CN-MN",
+   "child": "KV-DNB"
+  },
+  {
+   "parent": "CN-MN",
+   "child": "KV-TNB"
+  },
+  {
+   "parent": "KV-HN-1",
+   "child": "BX01"
+  },
+  {
+   "parent": "KV-HN-1",
+   "child": "BX02"
+  },
+  {
+   "parent": "KV-HN-1",
+   "child": "BX03"
+  },
+  {
+   "parent": "KV-HN-1",
+   "child": "BX04"
+  },
+  {
+   "parent": "KV-HN-1",
+   "child": "BX05"
+  },
+  {
+   "parent": "KV-HN-1",
+   "child": "BX06"
+  },
+  {
+   "parent": "KV-HN-2",
+   "child": "BX07"
+  },
+  {
+   "parent": "KV-HN-2",
+   "child": "BX08"
+  },
+  {
+   "parent": "KV-HN-2",
+   "child": "BX09"
+  },
+  {
+   "parent": "KV-HN-2",
+   "child": "BX10"
+  },
+  {
+   "parent": "KV-HN-2",
+   "child": "BX11"
+  },
+  {
+   "parent": "KV-HN-2",
+   "child": "BX12"
+  },
+  {
+   "parent": "KV-HPQN",
+   "child": "BX13"
+  },
+  {
+   "parent": "KV-HPQN",
+   "child": "BX14"
+  },
+  {
+   "parent": "KV-HPQN",
+   "child": "BX15"
+  },
+  {
+   "parent": "KV-HPQN",
+   "child": "BX16"
+  },
+  {
+   "parent": "KV-HPQN",
+   "child": "BX17"
+  },
+  {
+   "parent": "KV-TBAC",
+   "child": "BX18"
+  },
+  {
+   "parent": "KV-TBAC",
+   "child": "BX19"
+  },
+  {
+   "parent": "KV-TBAC",
+   "child": "BX20"
+  },
+  {
+   "parent": "KV-DBAC",
+   "child": "BX21"
+  },
+  {
+   "parent": "KV-DBAC",
+   "child": "BX22"
+  },
+  {
+   "parent": "KV-DBAC",
+   "child": "BX23"
+  },
+  {
+   "parent": "KV-DBAC",
+   "child": "BX24"
+  },
+  {
+   "parent": "KV-BTB",
+   "child": "BX25"
+  },
+  {
+   "parent": "KV-BTB",
+   "child": "BX26"
+  },
+  {
+   "parent": "KV-BTB",
+   "child": "BX27"
+  },
+  {
+   "parent": "KV-BTB",
+   "child": "BX28"
+  },
+  {
+   "parent": "KV-BTB",
+   "child": "BX29"
+  },
+  {
+   "parent": "KV-BTB",
+   "child": "BX30"
+  },
+  {
+   "parent": "KV-DNQN",
+   "child": "BX31"
+  },
+  {
+   "parent": "KV-DNQN",
+   "child": "BX32"
+  },
+  {
+   "parent": "KV-DNQN",
+   "child": "BX33"
+  },
+  {
+   "parent": "KV-DNQN",
+   "child": "BX34"
+  },
+  {
+   "parent": "KV-NTB+TNG",
+   "child": "BX35"
+  },
+  {
+   "parent": "KV-NTB+TNG",
+   "child": "BX36"
+  },
+  {
+   "parent": "KV-NTB+TNG",
+   "child": "BX37"
+  },
+  {
+   "parent": "KV-NTB+TNG",
+   "child": "BX38"
+  },
+  {
+   "parent": "KV-NTB+TNG",
+   "child": "BX39"
+  },
+  {
+   "parent": "KV-HCM-1",
+   "child": "BX41"
+  },
+  {
+   "parent": "KV-HCM-1",
+   "child": "BX42"
+  },
+  {
+   "parent": "KV-HCM-1",
+   "child": "BX43"
+  },
+  {
+   "parent": "KV-HCM-1",
+   "child": "BX44"
+  },
+  {
+   "parent": "KV-HCM-1",
+   "child": "BX45"
+  },
+  {
+   "parent": "KV-HCM-2",
+   "child": "BX46"
+  },
+  {
+   "parent": "KV-HCM-2",
+   "child": "BX47"
+  },
+  {
+   "parent": "KV-HCM-2",
+   "child": "BX48"
+  },
+  {
+   "parent": "KV-HCM-2",
+   "child": "BX49"
+  },
+  {
+   "parent": "KV-HCM-2",
+   "child": "BX50"
+  },
+  {
+   "parent": "KV-HCM-3",
+   "child": "BX51"
+  },
+  {
+   "parent": "KV-HCM-3",
+   "child": "BX52"
+  },
+  {
+   "parent": "KV-HCM-3",
+   "child": "BX53"
+  },
+  {
+   "parent": "KV-HCM-3",
+   "child": "BX54"
+  },
+  {
+   "parent": "KV-HCM-3",
+   "child": "BX55"
+  },
+  {
+   "parent": "KV-DNB",
+   "child": "BX56"
+  },
+  {
+   "parent": "KV-DNB",
+   "child": "BX57"
+  },
+  {
+   "parent": "KV-DNB",
+   "child": "BX58"
+  },
+  {
+   "parent": "KV-DNB",
+   "child": "BX59"
+  },
+  {
+   "parent": "KV-DNB",
+   "child": "BX60"
+  },
+  {
+   "parent": "KV-DNB",
+   "child": "BX61"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX62"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX63"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX64"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX65"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX66"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX67"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX68"
+  },
+  {
+   "parent": "KV-TNB",
+   "child": "BX69"
+  }
+ ]
+}
